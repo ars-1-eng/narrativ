@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrativ — Figma Design Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --primary: #4F46E5;
+    --primary-light: #818CF8;
+    --primary-dark: #3730A3;
+    --secondary: #7C3AED;
+    --accent: #06B6D4;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --bg: #FAFAFA;
+    --bg-card: #FFFFFF;
+    --bg-dark: #0F0E17;
+    --text-primary: #0F0E17;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --border: #E5E7EB;
+    --border-dark: #D1D5DB;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #0F0E17 0%, #1a1040 40%, #2d1b69 70%, #4F46E5 100%);
+    color: white;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(6,182,212,0.2) 0%, transparent 70%);
+  }
+  .cover-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-sub {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    font-size: 13px;
+    opacity: 0.6;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta span strong { display: block; opacity: 1; color: #fff; font-size: 15px; margin-bottom: 2px; }
+
+  /* Layout */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+  
+  /* Section */
+  .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 680px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+
+  /* Colors */
+  .color-swatch {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .swatch-block {
+    height: 80px;
+  }
+  .swatch-info {
+    padding: 10px 12px;
+    background: white;
+  }
+  .swatch-name { font-size: 12px; font-weight: 600; }
+  .swatch-hex { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .swatch-use { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+
+  /* Typography samples */
+  .type-sample {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .type-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 8px; }
+
+  /* Screen cards */
+  .screen-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .screen-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .screen-num {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .screen-title { font-size: 15px; font-weight: 600; flex: 1; margin-left: 10px; }
+  .screen-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .tag-web { background: #EEF2FF; color: #3730A3; }
+  .tag-mobile { background: #ECFDF5; color: #065F46; }
+  .tag-public { background: #FFF7ED; color: #9A3412; }
+  .screen-body { padding: 16px 20px; }
+  .screen-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 14px; }
+  
+  .elements-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 8px; }
+  .element-list { list-style: none; }
+  .element-list li {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .element-list li:last-child { border-bottom: none; }
+  .el-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 5px; flex-shrink: 0; }
+  
+  .notes-box {
+    background: #F5F3FF;
+    border: 1px solid #DDD6FE;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #4C1D95;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .notes-box strong { display: block; margin-bottom: 3px; }
+
+  /* Component specs */
+  .comp-spec {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .cs-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .cs-props { display: flex; gap: 20px; flex-wrap: wrap; }
+  .cs-prop { font-size: 11px; }
+  .cs-prop span { display: block; color: var(--text-tertiary); font-size: 10px; margin-bottom: 2px; }
+  .cs-prop strong { font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
+
+  /* Inspiration */
+  .inspo-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .inspo-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Do/Don't */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .do-box {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .dont-box {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .dd-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .dd-li { font-size: 12px; line-height: 1.9; }
+  .dd-li span { display: block; }
+
+  /* Flow diagram */
+  .flow { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; overflow-x: auto; padding: 16px 0; }
+  .flow-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .flow-step small { display: block; font-size: 10px; color: var(--text-tertiary); font-weight: 400; margin-top: 2px; }
+  .flow-arrow { color: var(--text-tertiary); font-size: 16px; padding: 0 6px; flex-shrink: 0; }
+
+  /* Priority table */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    padding: 10px 14px;
+    text-align: left;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    font-size: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .p-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .p1 { background: #FEE2E2; color: #991B1B; }
+  .p2 { background: #FEF3C7; color: #92400E; }
+  .p3 { background: #ECFDF5; color: #065F46; }
+
+  /* Print-friendly */
+  @media print {
+    .cover { print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Figma Design Brief — Confidential</div>
+  <div class="cover-title">Narrativ</div>
+  <div class="cover-sub">AI-Powered Marketing Reports · by Waysol</div>
+  <div class="cover-meta">
+    <span><strong>Version</strong>1.0 — Initial</span>
+    <span><strong>Date</strong>June 2026</span>
+    <span><strong>Platform</strong>Flutter Web + Android</span>
+    <span><strong>Designer</strong>Waysol Design Team</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 1. PRODUCT OVERVIEW -->
+<div class="section">
+  <div class="section-label">01 · Overview</div>
+  <div class="section-title">What is Narrativ?</div>
+  <div class="section-sub">Narrativ is a SaaS platform that automates monthly performance reports for marketing agencies. Instead of spending 4 hours manually creating each client report, agencies connect their data sources once and Narrativ generates a beautiful, AI-written report automatically — delivered to clients by email every month.</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">👥 Primary User — Agency Owner / Account Manager</div>
+      <div class="card-sub">Runs a marketing agency. Has 10–50 clients. Spends 60+ hours/month on reports. Needs to save time, look professional, and grow their client base. Not very technical. Needs simple, fast UI.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">👁️ Secondary User — The Client (Report Viewer)</div>
+      <div class="card-sub">Business owner receiving the report. Not marketing-savvy. Sees a branded PDF or live link. Needs to understand results quickly. Must feel premium and trustworthy — reflects the agency's reputation.</div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color: #818CF8; margin-top: 4px;">
+    <div class="card-title">🎯 Core Value Proposition</div>
+    <div class="card-sub">
+      <strong>Before Narrativ:</strong> Agency spends 4 hrs/client × 20 clients = 80 hours/month on manual reports.<br>
+      <strong>After Narrativ:</strong> Click "Generate All" → 3 minutes → all 20 clients receive branded, AI-written reports.<br><br>
+      The design must make this transformation feel <em>magical and effortless</em>. Every screen should feel like we're saving the user time.
+    </div>
+  </div>
+</div>
+
+<!-- 2. BRAND IDENTITY -->
+<div class="section">
+  <div class="section-label">02 · Brand Identity</div>
+  <div class="section-title">Visual Language</div>
+  <div class="section-sub">Narrativ is premium, intelligent, and trustworthy. Think Stripe meets Linear. Clean and structured — not playful. Every pixel should communicate that this is a serious professional tool.</div>
+
+  <div class="section-label" style="margin-top: 0;">Color Palette</div>
+  <div class="grid-4" style="margin-bottom: 20px;">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: linear-gradient(135deg, #4F46E5, #7C3AED);"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Primary Gradient</div>
+        <div class="swatch-hex">#4F46E5 → #7C3AED</div>
+        <div class="swatch-use">Buttons, CTAs, active states, logo</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #4F46E5;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Indigo 600</div>
+        <div class="swatch-hex">#4F46E5</div>
+        <div class="swatch-use">Primary brand color, links</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #0F0E17;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink Black</div>
+        <div class="swatch-hex">#0F0E17</div>
+        <div class="swatch-use">Headings, primary text</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #6B7280;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gray 500</div>
+        <div class="swatch-hex">#6B7280</div>
+        <div class="swatch-use">Body text, descriptions</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #10B981;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Emerald</div>
+        <div class="swatch-hex">#10B981</div>
+        <div class="swatch-use">Success, positive metrics, up arrows</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #EF4444;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Red</div>
+        <div class="swatch-hex">#EF4444</div>
+        <div class="swatch-use">Negative metrics, errors, down arrows</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #F59E0B;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Amber</div>
+        <div class="swatch-hex">#F59E0B</div>
+        <div class="swatch-use">Warnings, alerts, pending status</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background: #FAFAFA; border: 1px solid #E5E7EB;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Background</div>
+        <div class="swatch-hex">#FAFAFA</div>
+        <div class="swatch-use">Page background, secondary bg</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Typography — Sora Font</div>
+  <div class="type-sample">
+    <div class="type-label">Display / Hero — Sora 800, -2px letter spacing</div>
+    <div style="font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; color: #0F0E17;">Your data. Your story.<br>Automated.</div>
+  </div>
+  <div class="type-sample">
+    <div class="type-label">Section Heading — Sora 700, -0.5px letter spacing</div>
+    <div style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; color: #0F0E17;">All Client Reports</div>
+  </div>
+  <div class="type-sample">
+    <div class="type-label">Card Title — Sora 600, normal spacing</div>
+    <div style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #0F0E17;">StyleCo Boutique — June Report</div>
+  </div>
+  <div class="type-sample">
+    <div class="type-label">Body Text — Sora 400, 1.7 line height</div>
+    <div style="font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 400; color: #6B7280; line-height: 1.7;">Your website traffic grew 12% this month, driven primarily by two blog posts that began ranking on Google. Meanwhile, your paid ads improved — spending 5% less but generating 23% more revenue.</div>
+  </div>
+  <div class="type-sample">
+    <div class="type-label">Data / Metrics — Sora 700, large numbers</div>
+    <div style="display: flex; gap: 32px; align-items: baseline;">
+      <div style="font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 700; color: #0F0E17;">45,234 <span style="font-size: 13px; color: #10B981; font-weight: 600;">▲ 12%</span></div>
+      <div style="font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 700; color: #0F0E17;">$8,420 <span style="font-size: 13px; color: #EF4444; font-weight: 600;">▼ 5%</span></div>
+    </div>
+  </div>
+  <div class="type-sample">
+    <div class="type-label">Code / Tokens — JetBrains Mono</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4F46E5; background: #EEF2FF; padding: 8px 12px; border-radius: 6px; display: inline-block;">#4F46E5 · 16px · 600 weight · 8px radius</div>
+  </div>
+
+  <div class="section-label" style="margin-top: 20px;">Border Radius System</div>
+  <div class="grid-4">
+    <div class="card" style="text-align: center; border-radius: 4px;">
+      <code style="font-size: 11px; font-family: monospace;">4px</code><br>
+      <span style="font-size: 11px; color: var(--text-secondary);">Badges, chips</span>
+    </div>
+    <div class="card" style="text-align: center; border-radius: 8px;">
+      <code style="font-size: 11px; font-family: monospace;">8px</code><br>
+      <span style="font-size: 11px; color: var(--text-secondary);">Buttons, inputs</span>
+    </div>
+    <div class="card" style="text-align: center; border-radius: 12px;">
+      <code style="font-size: 11px; font-family: monospace;">12px</code><br>
+      <span style="font-size: 11px; color: var(--text-secondary);">Cards, modals</span>
+    </div>
+    <div class="card" style="text-align: center; border-radius: 24px;">
+      <code style="font-size: 11px; font-family: monospace;">24px</code><br>
+      <span style="font-size: 11px; color: var(--text-secondary);">Large panels</span>
+    </div>
+  </div>
+</div>
+
+<!-- 3. DESIGN PRINCIPLES -->
+<div class="section">
+  <div class="section-label">03 · Principles</div>
+  <div class="section-title">Design Rules</div>
+  <div class="section-sub">Every design decision should pass through these filters. When in doubt, ask: "Does this feel like Stripe or Linear?" If yes — proceed.</div>
+
+  <div class="do-dont">
+    <div class="do-box">
+      <div class="dd-title" style="color: #065F46;">✅ DO — Always</div>
+      <div class="dd-li" style="color: #065F46;">
+        <span>• Use generous white space — breathing room = premium</span>
+        <span>• Make data the hero — large numbers, clear labels</span>
+        <span>• One primary action per screen — don't overwhelm</span>
+        <span>• Consistent 8px spacing grid throughout</span>
+        <span>• Show loading states for every async action</span>
+        <span>• Empty states with clear call-to-action</span>
+        <span>• Use color to communicate meaning, not decoration</span>
+        <span>• Make the AI-written text visually distinct (soft green bg)</span>
+      </div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-title" style="color: #991B1B;">❌ DON'T — Never</div>
+      <div class="dd-li" style="color: #991B1B;">
+        <span>• No dark mode (MVP) — pure white/light only</span>
+        <span>• No more than 3 colors per screen</span>
+        <span>• No decorative illustrations — data tool, not playful app</span>
+        <span>• No full-page modals — use side drawers or inline</span>
+        <span>• Never show raw JSON or technical errors to user</span>
+        <span>• No tiny text under 12px in body areas</span>
+        <span>• Don't use red except for genuinely negative things</span>
+        <span>• No gradients in the app interior — only on landing page</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top: 20px;">Design Inspiration References</div>
+  <div class="inspo-row">
+    <span class="inspo-badge">📊 Stripe Dashboard — data density + clarity</span>
+    <span class="inspo-badge">⚡ Linear.app — sidebar + clean list views</span>
+    <span class="inspo-badge">📝 Notion — clean typography, content focus</span>
+    <span class="inspo-badge">📈 ChartMogul — metrics display style</span>
+    <span class="inspo-badge">🎨 Vercel Dashboard — deployment/status UX</span>
+    <span class="inspo-badge">📧 Superhuman — keyboard shortcuts feel</span>
+  </div>
+</div>
+
+<!-- 4. SCREEN INVENTORY -->
+<div class="section">
+  <div class="section-label">04 · Screen Inventory</div>
+  <div class="section-title">All Screens to Design</div>
+  <div class="section-sub">Design these screens in this exact priority order. Phase 1 must be completed before starting Phase 2.</div>
+
+  <table style="background: white; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 24px;">
+    <tr>
+      <th>Priority</th>
+      <th>Screen</th>
+      <th>Platform</th>
+      <th>Phase</th>
+    </tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Landing Page (waysol.app)</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Sign Up</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Log In</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Onboarding — Step 1: Agency Setup</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Onboarding — Step 2: Add First Client</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Onboarding — Step 3: Connect Data Sources</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Dashboard Home</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Clients List</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Client Detail Page</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Generate Report Screen</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Report Preview (inside app)</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p1">P1 Critical</span></td><td>Public Report Page (client-facing)</td><td>Web (Public)</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Add New Client (form)</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Connect Integrations (OAuth)</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Reports List / History</td><td>Web</td><td>Phase 1</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Agency Branding Settings</td><td>Web</td><td>Phase 2</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Billing / Plan Page</td><td>Web</td><td>Phase 2</td></tr>
+    <tr><td><span class="p-badge p2">P2 Important</span></td><td>Notifications Panel</td><td>Web</td><td>Phase 2</td></tr>
+    <tr><td><span class="p-badge p3">P3 Later</span></td><td>Mobile — Dashboard Home</td><td>Android</td><td>Phase 3</td></tr>
+    <tr><td><span class="p-badge p3">P3 Later</span></td><td>Mobile — Client List</td><td>Android</td><td>Phase 3</td></tr>
+    <tr><td><span class="p-badge p3">P3 Later</span></td><td>Mobile — Report Preview</td><td>Android</td><td>Phase 3</td></tr>
+    <tr><td><span class="p-badge p3">P3 Later</span></td><td>Mobile — Notifications</td><td>Android</td><td>Phase 3</td></tr>
+  </table>
+</div>
+
+<!-- 5. SCREEN DETAILS -->
+<div class="section">
+  <div class="section-label">05 · Screen Specifications</div>
+  <div class="section-title">Detailed Screen Descriptions</div>
+  <div class="section-sub">Every element, interaction, and note for each screen. Design exactly what is described here. No assumptions.</div>
+
+  <!-- Landing Page -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">1</div>
+      <div class="screen-title">Landing Page — narrativ.app</div>
+      <span class="screen-tag tag-public">Public</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">The first thing a potential customer sees. Must convey trust, intelligence, and time-saving in under 5 seconds. Full-width. Dark hero section, then white content sections below.</div>
+      <div class="elements-title">Sections in order (top to bottom)</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Navigation bar:</strong> Logo "Narrativ" left. Center: Features, Pricing, How it works. Right: "Log in" (ghost button) + "Start free trial" (primary gradient button). Sticky on scroll.</li>
+        <li><div class="el-dot"></div><strong>Hero section (dark bg #0F0E17):</strong> Small badge top: "✦ AI-Powered Reports". Headline: "Client reports. Written by AI. Delivered automatically." (3 lines, 56px, Sora 800). Subtext: "Stop spending 60 hours per month writing reports. Narrativ connects your data and writes beautiful, branded reports your clients will love — automatically." Two buttons: "Start free trial →" (primary) and "Watch demo ▶" (ghost). Below: 3 trust stats in a row: "428K+ agencies worldwide", "137 hrs saved/month avg", "60 sec to generate".</li>
+        <li><div class="el-dot"></div><strong>Social proof bar (white bg):</strong> "Trusted by agencies in 40+ countries" with logo placeholders of 6 fake agency names in gray.</li>
+        <li><div class="el-dot"></div><strong>Before/After section:</strong> Two columns. Left: "Before Narrativ" (red tint) — shows painful manual workflow as a timeline with 6 steps. Right: "After Narrativ" (green tint) — shows 1 step: "Click Generate → Done". Visual impact.</li>
+        <li><div class="el-dot"></div><strong>Features section:</strong> 3-column grid. Card 1: "🧠 AI Writes the Analysis" — "Not just numbers. Real insights written like a senior analyst." Card 2: "🎨 Your Brand, Your Report" — "White-label PDF with your logo and client's colors." Card 3: "📬 Auto-delivered to Clients" — "Set it once. Reports arrive in client inboxes every month." Card 4: "📱 Mobile App" — "Check all clients on your phone. Get alerts instantly." Card 5: "🔌 One-click Integrations" — "GA4, Meta Ads, Google Ads. Connected in 5 minutes." Card 6: "🚨 AI Alerts" — "Know when something changes before your client does."</li>
+        <li><div class="el-dot"></div><strong>Sample report section:</strong> Shows a cropped, partially blurred preview of the AI-written report section. Label: "This is what your clients receive." CTA below: "Generate your first report free →"</li>
+        <li><div class="el-dot"></div><strong>Pricing section:</strong> 3 plans side by side. Starter $49/mo, Growth $99/mo (MOST POPULAR badge in gradient), Agency $199/mo. Annual toggle at top (saves 2 months). Each plan lists 5 features. CTA button on each.</li>
+        <li><div class="el-dot"></div><strong>Footer:</strong> Dark bg. Logo + tagline. Links: Product, Pricing, Blog, Support. Legal: Privacy, Terms. "Made by Waysol 🇧🇩"</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> Hero must feel premium and slightly editorial. Use a subtle dot grid pattern on the dark background. The "Before/After" section is the most important conversion element — make it visually striking with clear contrast.</div>
+    </div>
+  </div>
+
+  <!-- Sign Up -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">2</div>
+      <div class="screen-title">Sign Up Page</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">Split layout. Left side: branding panel. Right side: form. Clean, no distractions. 5 fields maximum.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Left panel (40% width, gradient bg #4F46E5 → #7C3AED):</strong> White Narrativ logo top-left. Center: Large quote "Join 1,000+ agencies saving 60 hours every month." Below: 3 small benefit bullets with check icons in white.</li>
+        <li><div class="el-dot"></div><strong>Right panel (60% width, white):</strong> Top: "Back to home" link. Center-aligned content: "Create your account" (heading). "Already have one? Log in" (link).</li>
+        <li><div class="el-dot"></div><strong>Form fields:</strong> Full Name, Agency Name, Email, Password (with show/hide toggle), "Create account" primary button (full width). OR divider. "Continue with Google" (white button with Google icon).</li>
+        <li><div class="el-dot"></div><strong>Below form:</strong> "By signing up you agree to our Terms and Privacy Policy." Small gray text.</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> Form inputs should have a subtle indigo focus ring (2px, #4F46E5 at 30% opacity) when active. Password field shows strength indicator bar below it (red/orange/green).</div>
+    </div>
+  </div>
+
+  <!-- Onboarding -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">4–6</div>
+      <div class="screen-title">Onboarding — 3-Step Wizard</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">First thing user sees after signup. 3-step wizard. Center-aligned, max 520px wide. Large progress indicator at top showing Step 1, 2, 3. Friendly, encouraging tone. Each step is one clear task.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Progress indicator:</strong> 3 circles connected by lines. Completed = filled indigo. Current = indigo outline. Upcoming = gray. Step labels below: "Your Agency", "Add Client", "Connect Data".</li>
+        <li><div class="el-dot"></div><strong>Step 1 — Your Agency:</strong> Heading: "Tell us about your agency 👋". Fields: Agency Name (text input), Agency Website (optional), Upload Agency Logo (drag-and-drop zone with cloud icon). CTA: "Continue →"</li>
+        <li><div class="el-dot"></div><strong>Step 2 — Add Your First Client:</strong> Heading: "Add your first client". Fields: Client Business Name, Client Industry (dropdown: E-commerce, Real Estate, Restaurant, Healthcare, Other), Client Email (for report delivery), Report Schedule (Monthly on the 1st — pre-selected). "Upload Client Logo" optional. CTA: "Continue →"</li>
+        <li><div class="el-dot"></div><strong>Step 3 — Connect Data Sources:</strong> Heading: "Connect [Client Name]'s data". Subtitle: "Click each to connect. Takes 2 minutes." Three large connection cards: Google Analytics 4 (GA4 logo, "Connect" button), Meta Ads (Meta logo, "Connect" button), Google Ads (Google Ads logo, "Connect" button). Each card shows green checkmark when connected. Below: "Skip for now →" small link. CTA: "Generate first report →" (active only when at least 1 connected).</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> When a data source connects successfully, animate it — card background turns light green, icon gets a checkmark, subtle confetti particles for 1 second. Make it feel like an achievement.</div>
+    </div>
+  </div>
+
+  <!-- Dashboard Home -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">7</div>
+      <div class="screen-title">Dashboard Home</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">The main screen. Sidebar navigation on left. Content area on right. Shows quick overview of all clients and this month's report status. Clean, data-focused.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Left Sidebar (240px width, white, border-right):</strong> Top: Narrativ logo + agency name + avatar. Navigation items with icons: Dashboard (house), Clients (people), Reports (document), Integrations (plug), Settings (gear). Bottom: "Upgrade Plan" card (gradient, small) + user avatar menu.</li>
+        <li><div class="el-dot"></div><strong>Top bar:</strong> Page title "Dashboard". Right side: "🔔 Notifications" icon + "Generate All Reports" primary button.</li>
+        <li><div class="el-dot"></div><strong>Summary cards row (4 cards):</strong> Total Clients (number), Reports Sent This Month (number), Reports Pending (number with amber color), Avg Client Satisfaction (star rating or N/A for now). Each card has a subtle icon, big number, label, small change vs last month.</li>
+        <li><div class="el-dot"></div><strong>Main content area:</strong> Section title "Clients — This Month" + "Add Client +" button. Table/list of all clients: Logo thumbnail, Client name, Industry tag, Connected sources (GA4 ✓ Meta ✓ Google Ads ✗), Report status (Sent ✓ green / Pending ⏳ amber / Failed ✗ red), Last report date, "View Report" button, "⋯" more menu.</li>
+        <li><div class="el-dot"></div><strong>If no clients yet:</strong> Empty state — illustration-free. Large text: "No clients yet." Subtext. "Add your first client →" button centered.</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> The client table is the most-used element in the whole app. Every row must be scannable in under 1 second. Use subtle alternating row shading or clear borders. Status badges (Sent/Pending/Failed) should be visually distinct and immediately recognizable.</div>
+    </div>
+  </div>
+
+  <!-- Client Detail -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">9</div>
+      <div class="screen-title">Client Detail Page</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">All information about one specific client. Breadcrumb: Clients → [Client Name]. Two-column layout: main content left, sidebar right.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Client header:</strong> Client logo (large, 48px), Client name (heading), Industry badge, website link. Three action buttons: "Generate Report Now", "Edit Client", "Delete Client" (red, in ⋯ menu).</li>
+        <li><div class="el-dot"></div><strong>Connected data sources section:</strong> GA4 (green: connected / red: not connected + "Connect" button), Meta Ads (same), Google Ads (same). Each shows last sync time when connected.</li>
+        <li><div class="el-dot"></div><strong>Report History section:</strong> List of all past reports. Each row: Month name, "View PDF", "Copy Live Link", "Re-send to Client", date sent. Sorted newest first.</li>
+        <li><div class="el-dot"></div><strong>Right sidebar:</strong> Client Info card (email, report schedule, joined date). "Quick Report Preview" — shows last month's 3 top metrics in mini cards.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Generate Report -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">10</div>
+      <div class="screen-title">Generate Report — Loading & Success States</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">This is the MOST IMPORTANT UX moment in the entire app. User clicks "Generate Report" and watches it work. Must feel fast, intelligent, and satisfying. Three states: Generating → Success → Preview.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Generating state (modal overlay or full screen):</strong> Centered. Animated indigo spinner at top. Steps shown one by one with checkmarks as they complete: "📊 Fetching GA4 data... ✓", "📘 Fetching Meta Ads data... ✓", "🧠 AI is writing your report...(animated dots)", "🎨 Generating PDF... ✓". Progress bar filling indigo at bottom. Estimated time: "Usually takes 15–30 seconds".</li>
+        <li><div class="el-dot"></div><strong>Success state:</strong> Green checkmark (animated, bounces in). Large: "Report Generated! 🎉". Client name + month. Two buttons: "Preview Report" (primary) and "Send to Client Now" (secondary).</li>
+        <li><div class="el-dot"></div><strong>Error state:</strong> Red X icon. "Something went wrong." Error description in plain English (never show technical error). "Try Again" button.</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> The AI writing step should feel like it's actually thinking — show the step for at least 5-8 seconds even if it's faster, with animated dots. This is the "magic moment" that justifies the product's value.</div>
+    </div>
+  </div>
+
+  <!-- Report Preview -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">11</div>
+      <div class="screen-title">Report Preview (inside app) + Public Report Page</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">Two versions: (A) Inside the agency dashboard — shows the report with admin controls. (B) Public link for client — clean, branded, no admin UI. Both show the same report content.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Report Header (branded with client's logo + agency logo):</strong> Client logo left. Agency logo right. Report title: "[Client Name] — Marketing Performance Report — June 2026". Generated date. Indigo gradient top border (3px).</li>
+        <li><div class="el-dot"></div><strong>Metrics row — 3–4 big number cards:</strong> Website Sessions (with % change), Ad Spend (with % change), Revenue from Ads (with % change), ROAS (Return on Ad Spend). Numbers large (32px), metric name below in gray, change arrow colored green/red.</li>
+        <li><div class="el-dot"></div><strong>AI Analysis section (most important):</strong> Soft green background (#F0FDF4). Small badge top-left: "🤖 AI Analysis by Narrativ". Then 3 paragraphs: "What happened this month", "What's working well", "What to improve next month". Text is 14px Sora, readable line-height. This section must look editorial and premium, not like a chatbot bubble.</li>
+        <li><div class="el-dot"></div><strong>Charts section:</strong> Traffic Over Time (line chart, indigo line). Ad Spend vs Revenue (bar chart, side by side). Top Traffic Sources (horizontal bar chart). Clean, minimal axes, no grid clutter.</li>
+        <li><div class="el-dot"></div><strong>Client AI chat widget (public page only):</strong> Bottom-right corner. "Ask AI about this report" floating button. Opens a chat drawer. User types "why did traffic drop on Tuesday?" AI responds using the report's data as context.</li>
+        <li><div class="el-dot"></div><strong>Admin controls (agency view only, top bar):</strong> "Download PDF", "Copy Client Link", "Re-send to Client", "Regenerate" buttons.</li>
+      </ul>
+      <div class="notes-box"><strong>Design note:</strong> The public report page is what the agency's client sees. It directly reflects the agency's professionalism. This must be the most polished screen in the entire product — the one you screenshot for your marketing.</div>
+    </div>
+  </div>
+
+  <!-- Settings / Billing -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">17–18</div>
+      <div class="screen-title">Agency Branding + Billing Settings</div>
+      <span class="screen-tag tag-web">Web App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">Settings area. Left sidebar with settings categories. Content area on right. Two main settings: branding (logo, colors) and billing (plan, usage).</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Branding settings:</strong> Upload Agency Logo (shows preview). Primary color picker (used in reports). Agency website URL. Email sender name ("Reports from [Agency Name]"). Preview: small mini-report thumbnail updates live as they change settings.</li>
+        <li><div class="el-dot"></div><strong>Billing settings:</strong> Current plan badge (e.g., "Growth Plan — $99/mo"). Usage bar: "12 of unlimited clients", "48 reports generated this month". Next billing date. "Change Plan" opens plan comparison modal. "Download Invoices" list of past invoices.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mobile Screens -->
+  <div class="screen-card">
+    <div class="screen-header">
+      <div class="screen-num">19–22</div>
+      <div class="screen-title">Mobile App — Android (Flutter)</div>
+      <span class="screen-tag tag-mobile">Android App</span>
+    </div>
+    <div class="screen-body">
+      <div class="screen-desc">Phase 3. Simplified version of the web app. Bottom navigation bar (not sidebar). Designed for quick checks on the go — not full management. Portrait orientation only.</div>
+      <ul class="element-list">
+        <li><div class="el-dot"></div><strong>Bottom nav (4 items):</strong> Home (house icon), Clients (people icon), Reports (document icon), Settings (gear icon). Active item shows indigo color with label. Inactive items gray.</li>
+        <li><div class="el-dot"></div><strong>Mobile Home:</strong> Top: "Good morning, [Name] 👋" greeting. "This month: 8/15 reports sent" progress bar. Recent activity list: "StyleCo report sent ✓", "Nike Store report pending ⏳". Floating "+" button bottom-right (add client or generate report).</li>
+        <li><div class="el-dot"></div><strong>Mobile Clients:</strong> Search bar at top. Scrollable list of clients. Each row: avatar, name, status dot (green/amber/red), ">" chevron. Tap opens simple client detail.</li>
+        <li><div class="el-dot"></div><strong>Mobile Notifications:</strong> List of alerts. "⚠️ StyleCo ad spend spiked 200%" (amber). "✅ 3 reports delivered this morning" (green). "💬 New client question on report" (blue). Each is tappable to open relevant screen.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 6. COMPONENTS -->
+<div class="section">
+  <div class="section-label">06 · Component Specs</div>
+  <div class="section-title">Design System Components</div>
+  <div class="section-sub">These are the building blocks. Design each one as a Figma component with variants. Every screen is built from these components.</div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Button — Primary</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Background</span><strong>Linear gradient: #4F46E5 → #7C3AED</strong></div>
+      <div class="cs-prop"><span>Text</span><strong>White, Sora 600, 14px</strong></div>
+      <div class="cs-prop"><span>Padding</span><strong>12px 20px</strong></div>
+      <div class="cs-prop"><span>Border radius</span><strong>8px</strong></div>
+      <div class="cs-prop"><span>Hover state</span><strong>Opacity 90%, slight shadow</strong></div>
+      <div class="cs-prop"><span>Loading state</span><strong>White spinner replaces text</strong></div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Button — Secondary / Ghost</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Background</span><strong>White</strong></div>
+      <div class="cs-prop"><span>Border</span><strong>1px solid #E5E7EB</strong></div>
+      <div class="cs-prop"><span>Text</span><strong>#0F0E17, Sora 600, 14px</strong></div>
+      <div class="cs-prop"><span>Hover state</span><strong>Background: #F9FAFB</strong></div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Input Field</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Height</span><strong>44px</strong></div>
+      <div class="cs-prop"><span>Border</span><strong>1px solid #E5E7EB</strong></div>
+      <div class="cs-prop"><span>Border radius</span><strong>8px</strong></div>
+      <div class="cs-prop"><span>Focus border</span><strong>2px solid #4F46E5</strong></div>
+      <div class="cs-prop"><span>Label</span><strong>12px, Sora 600, #374151, above input</strong></div>
+      <div class="cs-prop"><span>Placeholder</span><strong>#9CA3AF</strong></div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Status Badge</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Sent ✓</span><strong>Green bg #ECFDF5, text #065F46, 10px bold</strong></div>
+      <div class="cs-prop"><span>Pending ⏳</span><strong>Amber bg #FFFBEB, text #92400E</strong></div>
+      <div class="cs-prop"><span>Failed ✗</span><strong>Red bg #FEF2F2, text #991B1B</strong></div>
+      <div class="cs-prop"><span>Padding</span><strong>3px 10px</strong></div>
+      <div class="cs-prop"><span>Border radius</span><strong>20px (pill shape)</strong></div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Metric Card (used on dashboard and reports)</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Background</span><strong>White</strong></div>
+      <div class="cs-prop"><span>Border</span><strong>1px solid #E5E7EB</strong></div>
+      <div class="cs-prop"><span>Border radius</span><strong>12px</strong></div>
+      <div class="cs-prop"><span>Padding</span><strong>16px 20px</strong></div>
+      <div class="cs-prop"><span>Number size</span><strong>28px, Sora 700</strong></div>
+      <div class="cs-prop"><span>Label size</span><strong>12px, gray</strong></div>
+      <div class="cs-prop"><span>Change up</span><strong>▲ #10B981 green, 12px bold</strong></div>
+      <div class="cs-prop"><span>Change down</span><strong>▼ #EF4444 red, 12px bold</strong></div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <div class="cs-title">Integration Card (connect data source)</div>
+    <div class="cs-props">
+      <div class="cs-prop"><span>Size</span><strong>Full width, 64px height</strong></div>
+      <div class="cs-prop"><span>Left</span><strong>Platform logo (32px) + platform name</strong></div>
+      <div class="cs-prop"><span>Right (not connected)</span><strong>"Connect" button (primary small)</strong></div>
+      <div class="cs-prop"><span>Right (connected)</span><strong>Green "Connected ✓" badge + last sync time</strong></div>
+      <div class="cs-prop"><span>Connected state bg</span><strong>Subtle green tint: #F0FDF4</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. USER FLOW -->
+<div class="section">
+  <div class="section-label">07 · User Flows</div>
+  <div class="section-title">Critical Flows to Design</div>
+
+  <div style="margin-bottom: 20px;">
+    <div class="card-title" style="margin-bottom: 10px;">Flow 1 — New Agency Onboarding</div>
+    <div class="flow">
+      <div class="flow-step">Landing Page<small>Clicks "Start trial"</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Sign Up<small>Email + password</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Verify Email<small>Click link</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Step 1<small>Agency name + logo</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Step 2<small>Add first client</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Step 3<small>Connect GA4</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">🎉 Dashboard<small>First report generated</small></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <div class="card-title" style="margin-bottom: 10px;">Flow 2 — Generate a Report (Monthly)</div>
+    <div class="flow">
+      <div class="flow-step">Dashboard<small>Sees "3 reports pending"</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Clicks client<small>Client detail page</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Generate Report<small>Clicks button</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">AI Generating<small>15–30 second wait</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">✅ Success<small>Report ready</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Preview<small>Reads report</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Send to Client<small>Email delivered</small></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card-title" style="margin-bottom: 10px;">Flow 3 — Client receives and reads report</div>
+    <div class="flow">
+      <div class="flow-step">Client gets email<small>Branded from agency</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Opens PDF<small>Or clicks live link</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Reads report<small>Metrics + AI analysis</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Asks AI question<small>Chat widget</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">AI answers<small>From report context</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Client satisfied<small>No calls needed ✓</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. FIGMA FILE STRUCTURE -->
+<div class="section">
+  <div class="section-label">08 · Figma File Structure</div>
+  <div class="section-title">How to Organize Your Figma File</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📁 Pages in Figma File</div>
+      <div class="card-sub">
+        <strong>Page 1:</strong> 🎨 Design System (colors, typography, components)<br>
+        <strong>Page 2:</strong> 🌐 Landing Page<br>
+        <strong>Page 3:</strong> 🔐 Auth Screens (Signup, Login, Forgot Password)<br>
+        <strong>Page 4:</strong> 🚀 Onboarding (3 steps)<br>
+        <strong>Page 5:</strong> 🖥️ Web App — Dashboard + Clients<br>
+        <strong>Page 6:</strong> 📄 Web App — Reports<br>
+        <strong>Page 7:</strong> ⚙️ Web App — Settings<br>
+        <strong>Page 8:</strong> 📄 Public Report Page<br>
+        <strong>Page 9:</strong> 📱 Mobile App Screens<br>
+        <strong>Page 10:</strong> 🗺️ User Flow Diagrams
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📐 Frame Sizes</div>
+      <div class="card-sub">
+        <strong>Landing page:</strong> 1440 × auto (desktop)<br>
+        <strong>Web app:</strong> 1280 × 800 (standard laptop)<br>
+        <strong>Mobile:</strong> 390 × 844 (standard Android)<br>
+        <strong>Components:</strong> Fit to content<br><br>
+        <strong>Grid system:</strong> 12-column grid, 24px gutters, 40px margins (web). 4-column grid, 16px gutters (mobile).<br><br>
+        <strong>Spacing:</strong> Always multiples of 8px (8, 16, 24, 32, 40, 48, 64)
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-box" style="margin-top: 12px;">
+    <strong>⚠️ Important handoff note:</strong> Once each page is approved, export designs with redlines using Figma's "Inspect" panel. All dimensions in px. Flutter developer needs: exact padding values, font weights, color hex codes, border radius values, and shadow specs for every component. Please use Auto Layout on all components — makes Flutter implementation much easier.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align: center; padding: 48px 0; color: var(--text-tertiary); font-size: 13px; border-top: 1px solid var(--border);">
+  <div style="font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 4px;">Narrativ — by Waysol</div>
+  <div>Design Brief v1.0 · Confidential · June 2026</div>
+  <div style="margin-top: 8px;">Questions? Discuss with the development team before making assumptions.</div>
+</div>
+
+</div>
+</body>
+</html>
